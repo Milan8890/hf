@@ -74,18 +74,17 @@ Ha nem mnegfelelő mennyiségű pod létrejön vagy kitörlődik, akkor automati
 
 ## 9 Helm
 ### Indítás:
-./deploy.sh
-ellenőrzi, hogy helm installlálva van-e, ha igen akkor elindítja az összes podot.
-NAMESPACE állítható bennem, hogy megadjuk a névteret ahol fognak létrejönni
-RELEASE a helm által elindított app neve
+./deploy.sh futtatásával indítható el:
+- ellenőrzi, hogy helm installlálva van-e, ha igen akkor elindítja az összes podot.
+    - NAMESPACE állítható benne, hogy megadjuk a névteret ahol fognak létrejönni
+    - RELEASE a helm által elindított app neve
 
 ### Update:
 Szintén a ./deploy.sh-t futtatva frissül az applikáció.
 Podokat lehet, hogy ujra kell indítani ha automatikusan nem terminálódnak, hogy az újak felcseréljék
 
 ### Leállítás:
-helm uninstall RELEASE -n NAMESPACE
-parancsal állítható le
+helm uninstall RELEASE -n NAMESPACE parancsal állítható le, behelyettesítve a release nevét és névteret
 
 ## 10 Tests
 Minden teszt és az előző 9 pont jobban kifejtve a tests.pdf -ben találhatóak
