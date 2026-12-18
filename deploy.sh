@@ -7,5 +7,5 @@ command -v helm >/dev/null || { echo "Helm is not installed"; exit 1; }
 
 cp nginx/index.html nginx/nginx.conf helm/webapp/files/
 
-helm upgrade --install "$RELEASE" ./helm/webapp --namespace "$NAMESPACE" --create-namespace
+helm upgrade --install "$RELEASE" ./helm/webapp --namespace "$NAMESPACE" --create-namespace --foce-conflicts
 helm status "$RELEASE" -n "$NAMESPACE"
