@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Kubernetes homework</title></head>
+<body>
+  <h1>Kubernetes homework - two-tier web app</h1>
+  <button onclick="call('/api/message')">Get message</button>
+  <button onclick="call('/api/info')">Get backend info</button>
+  <button onclick="call('/api/compute?seconds=5')">Run compute (5s)</button>
+  <pre id="out"></pre>
+  <script>
+    async function call(p) {
+      document.getElementById('out').textContent = 'Loading...';
+      const r = await fetch(p);
+      document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-frontend
+spec:
+  selector:
+    matchLabels: {app: nginx-frontend}
+  replicas: {{ .Values.nginx.replicas }}
+  template:
+    metadata:
+      labels:
+        app: nginx-frontend
+    spec:
+      containers:
+      - name: nginx-frontend
+        image: nginx
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: {{ .Values.nginx.resources.requests.cpu | quote }}
+            memory: {{ .Values.nginx.resources.requests.memory | quote }}
+          limits:
+            cpu: {{ .Values.nginx.resources.limits.cpu | quote }}
+            memory: {{ .Values.nginx.resources.limits.memory | quote }}
+        volumeMounts:
+            - name: cfg
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+            - name: cfg
+              mountPath: /usr/share/nginx/html/index.html
+              subPath: index.html
+      volumes:
+        - name: cfg
+          configMap:
+            name: nginx-config

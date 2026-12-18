@@ -1,0 +1,5 @@
+apiVersion: v2
+name: lpdc71hw
+description: Nginx, Python, HPA, load generator
+version: 0.1.0
+appVersion: "1.0"
