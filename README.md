@@ -21,7 +21,14 @@ docker build -t <NÉV>:1.0 .
 Viszont docker hub-ra fel van töltve 2 verzió: "mimi8890/python-homework" néven 1.0 és 2.0 verziókkal
 
 ## 4 k8s deploy
-helm template lpdc71app ./helm/webapp --namespace lpdc71
+Ha helm nélkül akarjuk elindítani a podokat, parancsadl:
+    helm template lpdc71app ./helm/webapp --namespace lpdc71
+megkapjuk a yaml fájlokat a template mappából amikbe
+bele vannak helyettesítve:
+    - values.yaml értékei
+    - nginx conf és html
+    - namespace hozzáadva
+Majd ezeket kigyűjtve helm nélkül is elindíthatóak 
 
 ## 5 Load generation
 A python backend alternatív futása, amikor APP_MODE=load-generator
@@ -72,14 +79,13 @@ Ellenőrzi, hogy helm installlálva van-e, ha igen akkor elindítja az összes p
 NAMESPACE állítható bennem, hogy megadjuk a névteret ahol fognak létrejönni
 RELEASE a helm által elindított app neve
 
-### Update
+### Update:
 Szintén a ./deploy.sh-t futtatva frissül az applikáció.
 Podokat lehet, hogy ujra kell indítani ha automatikusan nem terminálódnak, hogy az újak felcseréljék
 
-### Leállítás
+### Leállítás:
 helm uninstall RELEASE -n NAMESPACE
 Parancsal állítható le
-
 
 ## 10 Tests
 Minden teszt és az előző 9 pont jobban kifejtve a tests.pdf -ben találhatóak
