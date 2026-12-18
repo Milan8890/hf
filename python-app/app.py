@@ -10,14 +10,14 @@ from flask import Flask, jsonify, request
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 log = logging.getLogger("app")
 
-VERSION = "1.0"
+VERSION = "2.0"
 HOSTNAME = socket.gethostname()
 app = Flask(__name__)
 
 
 @app.route("/api/message")
 def message():
-    return jsonify(message="Hello from Python!", application="Kubernetes homework")
+    return jsonify(message="Hello from Python 2.0 version!", application="Kubernetes homework")
 
 
 @app.route("/api/info")
