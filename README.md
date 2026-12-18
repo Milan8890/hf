@@ -61,7 +61,7 @@ Alap beállítás szerint
         - cpu: 200m
         - memory: 128Mi
 
-Állítani leeht values.yaml-ben
+Állítani lehet values.yaml-ben
 
 ## 7 HPA
 HPA konfugurálva van, hogy a python-backend-ből 2-5 közötti szám legyen, terheléssel skálázva
@@ -75,7 +75,7 @@ Ha nem mnegfelelő mennyiségű pod létrejön vagy kitörlődik, akkor automati
 ## 9 Helm
 ### Indítás:
 ./deploy.sh
-Ellenőrzi, hogy helm installlálva van-e, ha igen akkor elindítja az összes podot.
+ellenőrzi, hogy helm installlálva van-e, ha igen akkor elindítja az összes podot.
 NAMESPACE állítható bennem, hogy megadjuk a névteret ahol fognak létrejönni
 RELEASE a helm által elindított app neve
 
@@ -85,7 +85,7 @@ Podokat lehet, hogy ujra kell indítani ha automatikusan nem terminálódnak, ho
 
 ### Leállítás:
 helm uninstall RELEASE -n NAMESPACE
-Parancsal állítható le
+parancsal állítható le
 
 ## 10 Tests
 Minden teszt és az előző 9 pont jobban kifejtve a tests.pdf -ben találhatóak
